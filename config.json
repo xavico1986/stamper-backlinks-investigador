@@ -1,0 +1,42 @@
+{
+  "release": "cc-main-2026-sep-oct-nov",
+  "propios": [
+    "moldurama.com.mx",
+    "moldurasdecorativas.com.mx"
+  ],
+  "grupos_competidores": {
+    "Pechitos": [
+      "pechitos.com.mx",
+      "lacasadelasmolduras.com.mx",
+      "moldurasdeunicelmexico.com",
+      "moldurasdeunicelmexico.com.mx",
+      "caseton.com.mx",
+      "doncaseton.com"
+    ],
+    "JeanCrist": [
+      "poliestirenosjc.com"
+    ],
+    "Formacel": [
+      "formacel.com.mx"
+    ],
+    "Megapanel": [
+      "megapanel.com.mx"
+    ],
+    "Petropac": [
+      "petropac.com.mx"
+    ],
+    "Civyl": [
+      "ccivyl.com.mx"
+    ],
+    "Blockmex": [
+      "blockmex.com.mx"
+    ]
+  },
+  "excluir_candidatos": [
+    "casadelamoldura.com",
+    "lacasadelcaseton.com",
+    "lacasadelpanel.com"
+  ],
+  "limite_candidatos": 500,
+  "incluir_rank": false
+}
