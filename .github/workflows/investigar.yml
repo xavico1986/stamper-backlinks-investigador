@@ -1,0 +1,49 @@
+name: STAMPER - Investigar backlinks
+on:
+  workflow_dispatch:
+    inputs:
+      config_json:
+        description: Configuracion enviada por STAMPER (opcional al ejecutar manualmente)
+        required: false
+        type: string
+      run_id:
+        description: Identificador de investigacion de STAMPER
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: stamper-investigacion
+  cancel-in-progress: false
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar configuracion
+        env:
+          STAMPER_CONFIG: ${{ inputs.config_json }}
+        run: |
+          python3 -c 'import json,os,pathlib; v=os.environ.get("STAMPER_CONFIG"); pathlib.Path("config.json").write_text(json.dumps(json.loads(v),ensure_ascii=False)) if v else None'
+      - name: Pruebas de motor
+        run: python3 tests/test_motor.py
+      - name: Investigar Common Crawl
+        id: scan
+        run: python3 investigar.py --out resultados
+      - name: Enviar resultados a STAMPER
+        if: ${{ always() && inputs.run_id != '' }}
+        env:
+          STAMPER_URL: ${{ vars.STAMPER_URL }}
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+          STAMPER_RUN_ID: ${{ inputs.run_id }}
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+        run: python3 enviar.py
+      - name: Descargar resultados
+        if: ${{ always() && steps.scan.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: STAMPER-resultados
+          path: resultados/
+          if-no-files-found: error
+          retention-days: 7
