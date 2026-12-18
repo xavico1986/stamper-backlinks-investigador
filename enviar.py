@@ -17,7 +17,7 @@ def main():
     token=os.environ['INGEST_TOKEN']
     if not token: raise ValueError('Falta secreto INGEST_TOKEN')
     payload=build_payload(os.environ['STAMPER_RUN_ID'],os.environ['SCAN_OUTCOME'],pathlib.Path('resultados/informe.json'))
-    req=urllib.request.Request(url+'/api/ingest',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'},method='POST')
+        req=urllib.request.Request(url+'/api/ingest',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json','User-Agent':'STAMPER-Backlinks/1.0'},method='POST')
     # No reenviar credenciales a destinos de redireccion.
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args,**kwargs): return None
